@@ -1,0 +1,306 @@
+/* --- Base Container --- */
+.auth-container {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden; /* Lock the screen to prevent scrolling */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Premium background with deep slate and glowing orbs */
+    background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+                #0f172a;
+}
+
+/* --- Glassmorphism Card --- */
+.auth-card {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(12px); /* Blur effect for the premium look */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 24px 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Header Section --- */
+.auth-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.auth-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    text-decoration: none;
+}
+
+.logo-icon { font-size: 1.8rem; }
+.logo-text { 
+    font-size: 1.6rem; 
+    font-weight: 800; 
+    color: #fff; 
+    letter-spacing: -0.5px; 
+}
+
+.auth-header h1 { font-size: 1.5rem; color: #fff; margin-bottom: 4px; }
+.auth-header p { color: #94a3b8; font-size: 0.85rem; }
+
+/* --- Form Layout --- */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Horizontal grid to save vertical space on Signup */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 2px;
+}
+
+/* --- Inputs --- */
+.auth-form input {
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-form input:focus {
+    border-color: #6366f1;
+    background: rgba(15, 23, 42, 0.8);
+}
+
+.auth-form input.error {
+    border-color: #ef4444;
+}
+
+/* --- Role Selector (Radio boxes) --- */
+.role-selector {
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.role-option {
+    flex: 1;
+    position: relative;
+}
+
+/* Hide the default browser circles */
+.role-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Style the label as a button box */
+.role-option label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(15, 23, 42, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #94a3b8;
+}
+
+/* Selection state for Role */
+.role-option input:checked + label {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.15);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+}
+
+.role-icon { font-size: 1.2rem; }
+.role-name { font-weight: 600; font-size: 0.85rem; }
+
+/* --- Button --- */
+.auth-btn {
+    margin-top: 10px;
+    padding: 12px;
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.auth-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.auth-btn:active {
+    transform: translateY(0);
+}
+
+.auth-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* --- Error/Success Messages --- */
+.auth-error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #f87171;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.auth-success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #34d399;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.field-error {
+    color: #f87171;
+    font-size: 0.7rem;
+    margin-top: 2px;
+    font-weight: 500;
+}
+
+/* --- Footer --- */
+.auth-footer {
+    text-align: center;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+.auth-footer a {
+    color: #818cf8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Handle Eye Toggle Positioning */
+.eye-toggle {
+    user-select: none;
+    transition: 0.2s;
+}
+
+.eye-toggle:hover {
+    opacity: 0.8;
+}
+
+/* --- Password Policy Tooltip Styles --- */
+
+.info-icon-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-left: 6px;
+    cursor: help;
+}
+
+.info-icon {
+    color: #818cf8; /* Light purple color */
+    font-size: 0.9rem;
+    font-style: normal;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #818cf8;
+    border-radius: 50%;
+}
+
+/* The Tooltip Card */
+.policy-tooltip-card {
+    visibility: hidden;
+    position: absolute;
+    bottom: 130%; /* Position above the icon */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    background: #1e293b; /* Matches card background */
+    color: #f1f5f9;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Arrow for the tooltip */
+.policy-tooltip-card::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(99, 102, 241, 0.4) transparent transparent transparent;
+}
+
+/* Hover Logic */
+.info-icon-wrapper:hover .policy-tooltip-card {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+}
+
+/* Ensure the section label is flex to align icon with text */
+.section-label {
+    display: flex;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 2px;
+}

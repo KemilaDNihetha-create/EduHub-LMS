@@ -1,0 +1,107 @@
+####################################
+# NODE / EXPRESS / BACKEND
+####################################
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+react/
+nodejest/
+
+####################################
+# ENVIRONMENT VARIABLES
+####################################
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+####################################
+# BUILD OUTPUTS
+####################################
+dist/
+coverage/
+
+####################################
+# REACT / FRONTEND
+####################################
+# React build
+
+
+# React env files
+frontend/.env
+client/.env
+
+####################################
+# TESTING
+####################################
+coverage/
+.nyc_output/
+
+####################################
+# DATABASE
+####################################
+data/
+*.sqlite
+*.sqlite3
+
+####################################
+# OS FILES
+####################################
+.DS_Store
+Thumbs.db
+desktop.ini
+
+####################################
+# EDITORS / IDEs
+####################################
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+####################################
+# CACHE / TEMP
+####################################
+.cache/
+.tmp/
+.temp/
+
+####################################
+# TYPESCRIPT
+####################################
+*.tsbuildinfo
+
+####################################
+# ESLINT / PRETTIER
+####################################
+.eslintcache
+
+####################################
+# DOCKER
+####################################
+docker-data/
+*.pid
+
+####################################
+# MISC
+####################################
+*.tgz
+*.bak
+*.old
+
+####################################
+# OPTIONAL: KEEP EMPTY FOLDERS
+####################################
+!.gitkeep       
+reactapp/package-lock.json
+nodeapp/package-lock.json
+reactapp/tests/
+nodeapp/tests/
+reactapp/apiConfig.js

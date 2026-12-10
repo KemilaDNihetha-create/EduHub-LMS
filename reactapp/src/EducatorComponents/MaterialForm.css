@@ -1,0 +1,77 @@
+/* ============================================
+   Material Form Styles
+   ============================================ */
+
+.material-form-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.material-form {
+    padding: 40px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--dark-border);
+}
+
+/* Toast Notification Styles */
+.toast-notification {
+    position: fixed;
+    top: 90px;
+    right: 25px;
+    padding: 16px 24px;
+    border-radius: 12px;
+    color: white;
+    font-weight: 600;
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    animation: toast-slide-in 0.4s ease-out;
+}
+
+.toast-success {
+    background: #10b981;
+    /* Success Green */
+    border-left: 5px solid #059669;
+}
+
+.toast-error {
+    background: #ef4444;
+    /* Error Red */
+    border-left: 5px solid #b91c1c;
+}
+
+@keyframes toast-slide-in {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Material Form specific containers */
+.material-form.card {
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 40px;
+}
+
+.form-error-banner {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #f87171;
+    padding: 14px 20px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    text-align: center;
+}

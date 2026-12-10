@@ -1,0 +1,533 @@
+.enrolled-course-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.enrollments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.enrollment-card {
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: var(--transition-base);
+}
+
+.enrollment-card:hover {
+    border-color: rgba(16, 185, 129, 0.3);
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+}
+
+.enrollment-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 28px;
+    gap: 24px;
+}
+
+.enrollment-info {
+    flex: 1;
+}
+
+.enrollment-title {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.enrollment-desc {
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    line-height: 1.6;
+}
+
+.enrollment-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.enrollment-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.enrollment-status {
+    flex-shrink: 0;
+}
+
+.enrollment-actions {
+    display: flex;
+    gap: 12px;
+    padding: 0 28px 28px;
+}
+
+.enrollment-actions .btn {
+    padding: 10px 20px;
+}
+
+.materials-section {
+    border-top: 1px solid var(--dark-border);
+    padding: 24px 28px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.materials-section h4 {
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+.no-materials {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.materials-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.material-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--dark-card);
+    border: 1px solid var(--dark-border);
+    border-radius: var(--radius-md);
+    transition: var(--transition-base);
+}
+
+.material-row:hover {
+    border-color: var(--primary-color);
+}
+
+.material-type-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.material-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.material-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.material-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .enrollment-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .enrollment-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .enrollment-actions {
+        flex-direction: column;
+    }
+}
+
+.reason-row {
+    background: rgba(239, 68, 68, 0.03);
+}
+
+.rejection-reason-box {
+    margin: -10px 24px 15px;
+    padding: 12px 16px;
+    background: rgba(239, 68, 68, 0.1);
+    border-left: 4px solid #ef4444;
+    border-radius: 4px;
+    color: #fca5a5;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.rejection-reason-box strong {
+    color: #ef4444;
+    margin-right: 5px;
+}
+
+.status-accepted {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+}
+
+.status-pending {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+}
+
+.status-rejected {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    width: 100%;
+    color: #94a3b8;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-left-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.table-responsive {
+    background: #1e293b;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: #1f2937;
+    color: white;
+    padding: 45px;
+    border-radius: 20px;
+    width: 440px;
+    max-width: 90%;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-content h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+.modal-content p {
+    font-size: 1.05rem;
+    color: #9ca3af;
+    line-height: 1.6;
+    margin-bottom: 40px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+
+.cancel-btn {
+    flex: 1;
+    padding: 14px 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.confirm-logout-btn {
+    flex: 1;
+    padding: 14px 24px;
+    background: #ef4444;
+    /* Red for destructive actions */
+    border: none;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.confirm-logout-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+
+.cancel-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Button colors inside table */
+.btn-danger {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-secondary {
+    background: #4b5563;
+    color: white;
+}
+
+/* Layout for Title and Refresh Button */
+.header-main-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.refresh-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(99, 102, 241, 0.1);
+    color: #a5b4fc;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.refresh-action-btn:hover {
+    background: #6366f1;
+    color: white;
+    border-color: #6366f1;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.refresh-action-btn:active {
+    transform: translateY(0);
+}
+
+.refresh-icon-small {
+    font-size: 1rem;
+}
+
+/* ... existing Loader, Table, and Modal styles from previous steps ... */
+
+.enrollment-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.search-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.search-icon-inside {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+}
+
+.toolbar-search-input {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: white;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.toolbar-search-input:focus {
+    border-color: #6366f1;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.toolbar-select {
+    padding: 12px;
+    background: #0f172a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+    min-width: 180px;
+}
+
+.refresh-action-btn {
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .enrollment-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding-bottom: 20px;
+}
+
+.pagination-btn {
+    padding: 8px 16px;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-number {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.pagination-number.active {
+    background: #6366f1;
+    color: white;
+    border-color: #6366f1;
+}
+/* Progress Badge Colors */
+.status-completed {
+    background-color: rgba(16, 185, 129, 0.15) !important; /* Emerald/Green */
+    color: #10b981 !important;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-progress {
+    background-color: rgba(99, 102, 241, 0.15) !important; /* Indigo/Blue */
+    color: #a5b4fc !important;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.status-na {
+    background-color: rgba(156, 163, 175, 0.1) !important; /* Gray */
+    color: #9ca3af !important;
+    opacity: 0.6;
+}
+
+/* Ensure the table columns align well with the 6th column */
+.data-table th, .data-table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

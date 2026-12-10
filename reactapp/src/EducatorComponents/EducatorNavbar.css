@@ -1,0 +1,320 @@
+/* ==========================================================================
+   1. NAVBAR CONTAINER & LOGO
+   ========================================================================== */
+   .home-container-nav {
+    width: 100%;
+    background: #1a1c2e;
+    /* Deep dark blue */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+}
+ 
+.home-nav-srs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    height: 70px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+ 
+.nav-logo-srs {
+    text-decoration: none;
+}
+ 
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+ 
+.logo-icon {
+    font-size: 1.5rem;
+}
+ 
+.logo-text-srs {
+    /* font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #a5b4fc; 
+    transition: opacity 0.2s; */
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+ 
+.logo-text-srs:hover {
+    opacity: 0.8;
+}
+ 
+/* ==========================================================================
+   2. RIGHT SIDE LAYOUT & USER PILL
+   ========================================================================== */
+.nav-right-side-srs {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+ 
+.user-badge-pill-srs {
+    border: 1.5px solid rgba(165, 180, 252, 0.5);
+    color: #ffffff;
+    padding: 7px 20px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: rgba(165, 180, 252, 0.1);
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+ 
+/* ==========================================================================
+   3. NAVIGATION LINKS & DROPDOWN (STABLE HOVER FIX)
+   ========================================================================== */
+.nav-links-group-srs {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    height: 100%;
+    /* Important: makes the group fill the nav height */
+}
+ 
+.nav-link-item-srs {
+    color: #9ca3af;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    /* Makes the hover area taller */
+}
+ 
+.nav-link-item-srs:hover,
+.nav-link-item-srs.active {
+    color: #ffffff;
+}
+ 
+/* The Dropdown Container */
+.nav-item-dropdown-srs {
+    position: relative;
+    height: 70px;
+    /* Matches the navbar height exactly */
+    display: flex;
+    align-items: center;
+}
+ 
+/* The Dropdown Menu */
+.dropdown-menu-srs {
+    display: none;
+    position: absolute;
+    top: 70px;
+    /* Positions it exactly at the bottom edge of the nav bar */
+    left: -10px;
+    background: #2d2f45;
+    min-width: 180px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+    padding: 10px 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+}
+ 
+/* 
+   THE INVISIBLE BRIDGE 
+   This creates a hidden rectangle between the link and the menu 
+   so the mouse never "leaves" the hover zone.
+*/
+.nav-item-dropdown-srs::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    /* Starts at the bottom of the link */
+    left: 0;
+    width: 100%;
+    height: 20px;
+    /* Covers any small gap */
+    background: transparent;
+}
+ 
+.nav-item-dropdown-srs:hover .dropdown-menu-srs {
+    display: block;
+    animation: slideIn 0.2s ease-out;
+}
+ 
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+ 
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+ 
+.dropdown-item-srs {
+    color: #d1d5db;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+ 
+.dropdown-item-srs:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+    padding-left: 25px;
+}
+ 
+/* ==========================================================================
+   4. LOGOUT BUTTON (TOP NAV)
+   ========================================================================== */
+.btn-logout-srs {
+    background: #f97316;
+    /* Vibrant Orange */
+    color: white;
+    border: none;
+    padding: 9px 26px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
+}
+ 
+.btn-logout-srs:hover {
+    background: #ea580c;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 15px rgba(249, 115, 22, 0.3);
+}
+ 
+/* ==========================================================================
+   MODERN LOGOUT MODAL (Perfectly Centered)
+   ========================================================================== */
+.modal-overlay {
+    position: fixed;
+    /* This ensures it covers the entire viewport regardless of scrolling */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    /* Darker backdrop for better focus */
+    display: flex;
+    justify-content: center;
+    /* Center horizontally */
+    align-items: center;
+    /* Center vertically */
+    z-index: 9999;
+    /* Very high z-index to stay above everything */
+    backdrop-filter: blur(10px);
+    /* Modern blur effect */
+}
+ 
+.modal-content {
+    background: #1f2937;
+    /* Dark Grey Surface */
+    color: white;
+    padding: 45px;
+    border-radius: 20px;
+    width: 440px;
+    max-width: 90%;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+ 
+    /* Smooth Pop Animation */
+    animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+ 
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+ 
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+ 
+.modal-content h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+ 
+.modal-content p {
+    font-size: 1.05rem;
+    color: #9ca3af;
+    /* Muted grey text */
+    line-height: 1.6;
+    margin-bottom: 40px;
+    /* Generous spacing before buttons */
+}
+ 
+/* Button Container */
+.modal-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+}
+ 
+/* Cancel Button */
+.cancel-btn {
+    flex: 1;
+    padding: 14px 24px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e5e7eb;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+}
+ 
+.cancel-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+ 
+/* Yes, Logout Button */
+.confirm-logout-btn {
+    flex: 1;
+    padding: 14px 24px;
+    background: #ef4444;
+    /* Bright Red */
+    border: none;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.4);
+}
+ 
+.confirm-logout-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.5);
+}

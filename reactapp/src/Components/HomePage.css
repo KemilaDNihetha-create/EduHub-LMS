@@ -1,0 +1,153 @@
+
+.home-container {
+    height: 100vh; /* Fixed height */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Lock scroll */
+    /* background-color: #ffffff; */
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    flex: 1; /* Occupies all space between nav and footer */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    gap: 60px;
+    min-height: 0; /* Important for flex-shrink stability */
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+    animation: fadeInSlide 0.8s ease-out;
+}
+
+/* --- Typography --- */
+.brand-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color, #667eea);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 3.8rem);
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-top: 10px;
+    margin-bottom: 24px;
+}
+
+.highlight {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-description {
+    font-size: 1.15rem;
+    color: #ffffff;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+/* --- Hero Image --- */
+.hero-image-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 550px;
+    /* Limit height so it never pushes the footer off-screen */
+    max-height: 55vh; 
+    object-fit: cover;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+/* --- Footer & Contact Section --- */
+.footer {
+    background-color: #0f0f23; /* Deep dark footer */
+    color: #ffffff;
+    padding: 30px 20px 15px 20px;
+    flex-shrink: 0; /* Prevents footer from squishing */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.contact-heading {
+    font-size: 1.1rem;
+    color: #a5b4fc;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-details {
+    font-size: 0.95rem;
+    color: #d1d5db;
+    opacity: 0.9;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+    font-size: 0.85rem;
+    color: #9ca3af;
+}
+
+/* --- Animations --- */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .home-container {
+        height: auto; /* Allow scrolling on mobile only */
+        overflow-y: auto;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        padding: 60px 20px;
+        text-align: center;
+    }
+
+    .hero-image {
+        max-width: 400px;
+        max-height: 40vh;
+    }
+}
