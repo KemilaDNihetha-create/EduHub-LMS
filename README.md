@@ -20,7 +20,11 @@ A full-stack Learning Management System built with MongoDB, Express.js, React.js
 
 ## Local Setup
 
-### 1. Backend (`/nodeapp`)
-```bash
-cd nodeapp
-npm install
+1. **Backend (`/nodeapp`):**
+   - Run `cd nodeapp && npm install`
+   - Configure your MongoDB URI and JWT secret in `/nodeapp/.env` (or local config)
+   - Run `npm start`
+
+2. **Frontend (`/reactapp`):**
+   - Run `cd reactapp && npm install`
+   - Run `npm start`
